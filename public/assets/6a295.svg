@@ -1,0 +1,42 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="494" height="663" viewBox="0 0 494 663" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1" filter="url(#filter0_g_0_10)">
+<ellipse id="Ellipse 1" cx="31.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 2" cx="74.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 3" cx="117.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 4" cx="160.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 5" cx="160.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 6" cx="203.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 7" cx="246.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 8" cx="289.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 9" cx="332.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 10" cx="375.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 11" cx="375.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 12" cx="418.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 25" cx="461.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 26" cx="461.5" cy="23" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 13" cx="23.5" cy="640" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 14" cx="66.5" cy="640" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 15" cx="109.5" cy="640" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 16" cx="152.5" cy="640" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 17" cx="152.5" cy="640" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 18" cx="195.5" cy="640" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 19" cx="238.5" cy="640" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 20" cx="281.5" cy="640" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 21" cx="324.5" cy="640" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 22" cx="367.5" cy="640" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 23" cx="367.5" cy="640" rx="21.5" ry="21" fill="#DDD3CC"/>
+<ellipse id="Ellipse 24" cx="410.5" cy="640" rx="21.5" ry="21" fill="#DDD3CC"/>
+<path id="Exclude" d="M489 14C490.657 14 492 15.3431 492 17V593H491C458.415 593 432 619.415 432 652H5C3.34315 652 2 650.657 2 649V17C2.00001 15.3432 3.34315 14 5 14H489ZM492 652H489C490.657 652 492 650.657 492 649V652Z" fill="#DDD3CC"/>
+</g>
+<defs>
+<filter id="filter0_g_0_10" x="0" y="0" width="494" height="663" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.25 0.25" numOctaves="3" seed="1820" />
+<feDisplacementMap in="shape" scale="4" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_10">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>

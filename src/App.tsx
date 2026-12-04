@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Snowfall from "./Snowfall";
 import MusicPlayer from "./MusicPlayer";
+import { BottomGarland, TopGarland } from "./Garlands";
+import CardFace from "./CardFace";
+import EnvelopeIntro from "./EnvelopeIntro";
 import { useFrameAnimation } from "./useFrameAnimation";
 
 const assetPathPrefix = "/assets";
-const imgGroup1 = `${assetPathPrefix}/6a295.svg`;
-
 // Tree animation: public/assets/Arbol/arbol_01.png … arbol_30.png
 const TREE_FPS = 16;
 const TREE_FRAMES = Array.from(
@@ -37,7 +38,7 @@ function PressButton({ onPress }: { onPress: () => void }) {
             fill="#fff"
             fontFamily="Inter, sans-serif"
             fontWeight={500}
-            fontSize="13.5"
+            fontSize="18"
             letterSpacing="1"
           >
             <textPath href="#presionar-arc" startOffset="50%" textAnchor="middle">
@@ -51,31 +52,37 @@ function PressButton({ onPress }: { onPress: () => void }) {
 }
 
 export default function App() {
-  const tree = useFrameAnimation(TREE_FRAMES, TREE_FPS);
+  const tree = useFrameAnimation(TREE_FRAMES.length, TREE_FPS, TREE_FRAMES);
+  const [envelopeOpened, setEnvelopeOpened] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const getCardRect = useCallback(() => cardRef.current?.getBoundingClientRect(), []);
+  const handleEnvelopeDone = useCallback(() => setEnvelopeOpened(true), []);
 
   return (
-    <main className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-[#890a12] px-4 pt-12 pb-32">
+    // --top-space keeps the card below the top garland's ornaments, matching the
+    // design (card top at 198px for a 626px garland tile).
+    <main className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-[#890a12] px-4 pt-(--top-space) pb-32 [--top-space:max(48px,calc(clamp(260px,43.47vw,626px)*0.316))]">
       <Snowfall />
+      <BottomGarland />
 
       {/* The card is a size container: its contents scale with its width (cqw).
           The card stays centered; its width leaves room for the button overhang
           (60/490 of the width) on both sides so nothing overflows on mobile. */}
       <div
+        ref={cardRef}
         className="@container relative aspect-[490/659] w-(--card-w)"
         style={
           {
             "--card-w":
-              "min(490px, calc((100vw - 24px) / 1.245), calc((100dvh - 230px) * 0.7436))",
+              "min(490px, calc((100vw - 24px) / 1.245), max(300px, calc((100dvh - 182px - var(--top-space)) * 0.7436)))",
           } as React.CSSProperties
         }
       >
-        <div className="absolute inset-[-0.3%_-0.41%]">
-          <img alt="" className="block size-full max-w-none" src={imgGroup1} />
-        </div>
+        <CardFace />
 
-        <h1 className="absolute inset-x-0 top-[9.56%] text-center font-['Great_Vibes',cursive] text-[6.53cqw] leading-[normal] tracking-[0.52cqw] whitespace-nowrap text-black text-shadow-[1px_1px_8px_rgba(0,0,0,0.3)] max-sm:top-[7%] max-sm:text-[11cqw] max-sm:tracking-[0.6cqw]">
-          Feliz Navidad
-        </h1>
+        {/* All frames stay mounted and stacked; only the current one is visible.
+            Swapping a single <img> src re-requests the file on every frame
+            (the server sends no-cache), which stalled playback. */}
         <div
           role="img"
           aria-label="Árbol de Navidad con Snoopy subiendo una escalera para colocar la estrella"
@@ -97,7 +104,10 @@ export default function App() {
         </div>
       </div>
 
+      <TopGarland />
       <MusicPlayer />
+
+      {!envelopeOpened && <EnvelopeIntro getTargetRect={getCardRect} onDone={handleEnvelopeDone} />}
     </main>
   );
 }

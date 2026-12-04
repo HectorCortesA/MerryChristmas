@@ -1,26 +1,26 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * Plays a sequence of image frames once, like a short video.
+ * Plays a sequence of `frameCount` frames once, like a short video.
  * Shows the first frame initially and holds the last frame when finished.
  * Calling `play` again restarts from the first frame, cancelling any run in
  * progress so only one animation is ever active.
+ * Image URLs passed in `preload` are decoded up front so playback never flickers.
  */
-export function useFrameAnimation(frames: string[], fps: number) {
+export function useFrameAnimation(frameCount: number, fps: number, preload: string[] = NO_PRELOAD) {
   const [frameIndex, setFrameIndex] = useState(0);
   const runIdRef = useRef(0);
   const rafRef = useRef(0);
   const preloadRef = useRef<Promise<unknown> | null>(null);
 
-  // Preload and decode every frame up front so playback never flickers.
   useEffect(() => {
-    const images = frames.map((src) => {
+    const images = preload.map((src) => {
       const img = new Image();
       img.src = src;
       return img.decode().catch(() => {});
     });
     preloadRef.current = Promise.all(images);
-  }, [frames]);
+  }, [preload]);
 
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
 
@@ -35,7 +35,7 @@ export function useFrameAnimation(frames: string[], fps: number) {
     if (runId !== runIdRef.current) return;
 
     const frameDuration = 1000 / fps;
-    const lastIndex = frames.length - 1;
+    const lastIndex = frameCount - 1;
     let start: number | null = null;
 
     const step = (time: number) => {
@@ -49,7 +49,9 @@ export function useFrameAnimation(frames: string[], fps: number) {
       }
     };
     rafRef.current = requestAnimationFrame(step);
-  }, [frames, fps]);
+  }, [frameCount, fps]);
 
   return { frameIndex, play };
 }
+
+const NO_PRELOAD: string[] = [];

@@ -59,15 +59,9 @@ export default function App() {
   const handleEnvelopeDone = useCallback(() => setEnvelopeOpened(true), []);
 
   return (
-    // --top-space keeps the card below the top garland's ornaments, matching the
-    // design (card top at 198px for a 626px garland tile).
     <main className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-[#890a12] px-4 pt-(--top-space) pb-32 [--top-space:max(48px,calc(clamp(260px,43.47vw,626px)*0.316))]">
       <Snowfall />
       <BottomGarland />
-
-      {/* The card is a size container: its contents scale with its width (cqw).
-          The card stays centered; its width leaves room for the button overhang
-          (60/490 of the width) on both sides so nothing overflows on mobile. */}
       <div
         ref={cardRef}
         className="@container relative aspect-[490/659] w-(--card-w)"
@@ -79,10 +73,6 @@ export default function App() {
         }
       >
         <CardFace />
-
-        {/* All frames stay mounted and stacked; only the current one is visible.
-            Swapping a single <img> src re-requests the file on every frame
-            (the server sends no-cache), which stalled playback. */}
         <div
           role="img"
           aria-label="Árbol de Navidad con Snoopy subiendo una escalera para colocar la estrella"

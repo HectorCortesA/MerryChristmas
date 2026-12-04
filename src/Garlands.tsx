@@ -18,7 +18,7 @@ export function TopGarland() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 [--tile:clamp(260px,43.47vw,626px)]"
+      className="pointer-events-none fixed inset-x-0 top-0 [--tile:clamp(260px,43.47vw,626px)]"
     >
       {Array.from({ length: TOP_TILE_COUNT }, (_, i) => (
         <div
@@ -45,7 +45,7 @@ export function BottomGarland() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 [--tile:clamp(240px,28.89vw,416px)]"
+      className="pointer-events-none fixed inset-x-0 bottom-0 [--tile:clamp(240px,28.89vw,416px)]"
     >
       {Array.from({ length: BOTTOM_GROUPS }, (_, g) =>
         BOTTOM_TILE_X.map((x, i) => (

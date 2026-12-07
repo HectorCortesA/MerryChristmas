@@ -53,6 +53,7 @@ function PressButton({ onPress }: { onPress: () => void }) {
 
 export default function App() {
   const tree = useFrameAnimation(TREE_FRAMES.length, TREE_FPS, TREE_FRAMES);
+  const [treeAnimationRequested, setTreeAnimationRequested] = useState(false);
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const getCardRect = useCallback(() => cardRef.current?.getBoundingClientRect(), []);
@@ -78,19 +79,26 @@ export default function App() {
           aria-label="Árbol de Navidad con Snoopy subiendo una escalera para colocar la estrella"
           className="pointer-events-none absolute top-[23.82%] left-[23.06%] h-[52.05%] w-[74.08%]"
         >
-          {TREE_FRAMES.map((src, i) => (
-            <img
-              key={src}
-              alt=""
-              src={src}
-              className="absolute inset-0 size-full max-w-none object-cover"
-              style={{ visibility: i === tree.frameIndex ? "visible" : "hidden" }}
-            />
-          ))}
+          {TREE_FRAMES.map((src, i) =>
+            treeAnimationRequested || i === 0 ? (
+              <img
+                key={src}
+                alt=""
+                src={src}
+                className="absolute inset-0 size-full max-w-none object-cover"
+                style={{ visibility: i === tree.frameIndex ? "visible" : "hidden" }}
+              />
+            ) : null,
+          )}
         </div>
 
         <div className="absolute right-0 bottom-[-10cqw] aspect-[120/117] w-[24.49cqw] translate-x-1/2">
-          <PressButton onPress={tree.play} />
+          <PressButton
+            onPress={() => {
+              setTreeAnimationRequested(true);
+              tree.play();
+            }}
+          />
         </div>
         
       </div>
@@ -99,6 +107,10 @@ export default function App() {
           src={familia}
           alt="Familia Cortes"
           className="block h-auto max-w-full [filter:drop-shadow(0_0_250px_rgba(0,0,0,0.50))]"
+          width={1288}
+          height={651}
+          loading="lazy"
+          decoding="async"
         />
       </div>
 

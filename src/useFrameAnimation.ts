@@ -13,15 +13,6 @@ export function useFrameAnimation(frameCount: number, fps: number, preload: stri
   const rafRef = useRef(0);
   const preloadRef = useRef<Promise<unknown> | null>(null);
 
-  useEffect(() => {
-    const images = preload.map((src) => {
-      const img = new Image();
-      img.src = src;
-      return img.decode().catch(() => {});
-    });
-    preloadRef.current = Promise.all(images);
-  }, [preload]);
-
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
 
   const play = useCallback(async () => {
@@ -29,6 +20,15 @@ export function useFrameAnimation(frameCount: number, fps: number, preload: stri
     cancelAnimationFrame(rafRef.current);
     const runId = ++runIdRef.current;
     setFrameIndex(0);
+
+    if (!preloadRef.current) {
+      const images = preload.map((src) => {
+        const img = new Image();
+        img.src = src;
+        return img.decode().catch(() => {});
+      });
+      preloadRef.current = Promise.all(images);
+    }
 
     await preloadRef.current;
     // A newer press happened while waiting for the preload; let it win.
@@ -49,7 +49,7 @@ export function useFrameAnimation(frameCount: number, fps: number, preload: stri
       }
     };
     rafRef.current = requestAnimationFrame(step);
-  }, [frameCount, fps]);
+  }, [frameCount, fps, preload]);
 
   return { frameIndex, play };
 }

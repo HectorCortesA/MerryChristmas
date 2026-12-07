@@ -1,5 +1,5 @@
 const assetPathPrefix = "/assets";
-const imgHollyBorder = `${assetPathPrefix}/21e06.png`;
+const imgHollyBorder = `${assetPathPrefix}/21e06-1500.png`;
 const imgImage3 = `${assetPathPrefix}/8e1df.png`;
 
 /*
@@ -63,6 +63,9 @@ export function BottomGarland() {
                 alt=""
                 className="absolute top-[-89.27%] left-0 h-[189.27%] w-full max-w-none"
                 src={imgHollyBorder}
+                width={1500}
+                height={1500}
+                decoding="async"
               />
             </div>
             <div className="absolute inset-0 overflow-hidden">
@@ -70,6 +73,9 @@ export function BottomGarland() {
                 alt=""
                 className="absolute top-[28.8%] left-[-2.69%] h-[189.27%] w-full max-w-none"
                 src={imgHollyBorder}
+                width={1500}
+                height={1500}
+                decoding="async"
               />
             </div>
           </div>

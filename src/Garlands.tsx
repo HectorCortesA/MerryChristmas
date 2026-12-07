@@ -1,6 +1,26 @@
 const assetPathPrefix = "/assets";
 const imgHollyBorder = `${assetPathPrefix}/21e06-1500.png`;
 const imgImage3 = `${assetPathPrefix}/8e1df.png`;
+const HOLLY_SRC_SET = [
+  "/assets/optimized/v1/holly-320.avif 320w",
+  "/assets/optimized/v1/holly-480.avif 480w",
+  "/assets/optimized/v1/holly-640.avif 640w",
+  "/assets/optimized/v1/holly-720.avif 720w",
+  "/assets/optimized/v1/holly-960.avif 960w",
+  "/assets/optimized/v1/holly-1500.avif 1500w",
+].join(", ");
+const HOLLY_FALLBACK_SRC_SET = `${imgHollyBorder} 1500w`;
+const HOLLY_SIZES = "(min-width: 1440px) 416px, (min-width: 831px) 28.89vw, 240px";
+const TOP_GARLAND_SRC_SET = [
+  "/assets/optimized/v1/top-garland-320.avif 320w",
+  "/assets/optimized/v1/top-garland-520.avif 520w",
+  "/assets/optimized/v1/top-garland-640.avif 640w",
+  "/assets/optimized/v1/top-garland-800.avif 800w",
+  "/assets/optimized/v1/top-garland-960.avif 960w",
+  "/assets/optimized/v1/top-garland-1200.avif 1200w",
+].join(", ");
+const TOP_GARLAND_FALLBACK_SRC_SET = `${imgImage3} 1200w`;
+const TOP_GARLAND_SIZES = "(min-width: 1440px) 626px, (min-width: 598px) 43.47vw, 260px";
 
 /*
  * Positions come from the 1440px-wide design and are expressed as multiples of
@@ -29,11 +49,20 @@ export function TopGarland() {
             top: `calc(var(--tile) * ${TOP_Y})`,
           }}
         >
-          <img
-            alt=""
-            className="absolute inset-0 size-full max-w-none object-cover drop-shadow-[0_8px_12px_rgba(0,0,0,0.55)]"
-            src={imgImage3}
-          />
+          <picture className="absolute inset-0 size-full">
+            <source type="image/avif" srcSet={TOP_GARLAND_SRC_SET} sizes={TOP_GARLAND_SIZES} />
+            <img
+              alt=""
+              className="absolute inset-0 size-full max-w-none object-cover drop-shadow-[0_8px_12px_rgba(0,0,0,0.55)]"
+              src={imgImage3}
+              srcSet={TOP_GARLAND_FALLBACK_SRC_SET}
+              sizes={TOP_GARLAND_SIZES}
+              width={1200}
+              height={1200}
+              decoding="async"
+              fetchPriority="low"
+            />
+          </picture>
         </div>
       ))}
     </div>
@@ -59,24 +88,36 @@ export function BottomGarland() {
             style={{ left: `calc(var(--tile) * ${x + g * BOTTOM_PERIOD})` }}
           >
             <div className="absolute inset-0 overflow-hidden">
-              <img
-                alt=""
-                className="absolute top-[-89.27%] left-0 h-[189.27%] w-full max-w-none"
-                src={imgHollyBorder}
-                width={1500}
-                height={1500}
-                decoding="async"
-              />
+              <picture className="absolute inset-0">
+                <source type="image/avif" srcSet={HOLLY_SRC_SET} sizes={HOLLY_SIZES} />
+                <img
+                  alt=""
+                  className="absolute top-[-89.27%] left-0 h-[189.27%] w-full max-w-none"
+                  src={imgHollyBorder}
+                  srcSet={HOLLY_FALLBACK_SRC_SET}
+                  sizes={HOLLY_SIZES}
+                  width={1500}
+                  height={1500}
+                  decoding="async"
+                  fetchPriority="low"
+                />
+              </picture>
             </div>
             <div className="absolute inset-0 overflow-hidden">
-              <img
-                alt=""
-                className="absolute top-[28.8%] left-[-2.69%] h-[189.27%] w-full max-w-none"
-                src={imgHollyBorder}
-                width={1500}
-                height={1500}
-                decoding="async"
-              />
+              <picture className="absolute inset-0">
+                <source type="image/avif" srcSet={HOLLY_SRC_SET} sizes={HOLLY_SIZES} />
+                <img
+                  alt=""
+                  className="absolute top-[28.8%] left-[-2.69%] h-[189.27%] w-full max-w-none"
+                  src={imgHollyBorder}
+                  srcSet={HOLLY_FALLBACK_SRC_SET}
+                  sizes={HOLLY_SIZES}
+                  width={1500}
+                  height={1500}
+                  decoding="async"
+                  fetchPriority="low"
+                />
+              </picture>
             </div>
           </div>
         )),

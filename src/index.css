@@ -1,11 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@500&display=swap');
 @import 'tailwindcss';
 
 @font-face {
-  font-family: 'Inter:Bold';
-  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+  font-family: 'Great Vibes';
+  src: url('/fonts/v1/GreatVibes-latin.woff2') format('woff2');
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/v1/Inter-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
 }
 

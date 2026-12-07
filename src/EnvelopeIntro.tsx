@@ -4,8 +4,17 @@ import { useFrameAnimation } from "./useFrameAnimation";
 
 const imgEnvelope = "/assets/aad91-sobre.svg";
 const imgString = "/assets/aad91-cordel.svg";
-const imgTreeFirstFrame = "/assets/Arbol/arbol_01.png";
+const imgTreeFirstFrame = "/assets/optimized/v1/tree/arbol_01.webp";
+const imgTreeFirstFrameFallback = "/assets/Arbol/arbol_01.png";
 const imgHangingGifts = "/assets/c6ef3.png";
+const GIFT_SRC_SET = [
+  "/assets/optimized/v1/hanging-gifts-480.avif 480w",
+  "/assets/optimized/v1/hanging-gifts-768.avif 768w",
+  "/assets/optimized/v1/hanging-gifts-960.avif 960w",
+  "/assets/optimized/v1/hanging-gifts-1440.avif 1440w",
+].join(", ");
+const GIFT_FALLBACK_SRC_SET = `${imgHangingGifts} 1920w`;
+const GIFT_SIZES = "(min-width: 480px) 480px, 100vw";
 const GIFT_TILES = 7; // repeated on wide screens; one full-width tile on phones, as in the design
 
 // Frame-based opening: 74 discrete frames rendered at ENVELOPE_FPS.
@@ -19,7 +28,6 @@ const F = {
   reveal: [64, 73], // intro fades, revealing the full page
 } as const;
 const FRAME_COUNT = F.reveal[1] + 1;
-const PRELOAD = [imgEnvelope, imgString, imgTreeFirstFrame];
 
 // Geometry in envelope SVG units (viewBox 342 × 299).
 const VB_W = 342;
@@ -50,7 +58,7 @@ export default function EnvelopeIntro({
   getTargetRect: () => DOMRect | undefined;
   onDone: () => void;
 }) {
-  const { frameIndex: f, play } = useFrameAnimation(FRAME_COUNT, ENVELOPE_FPS, PRELOAD);
+  const { frameIndex: f, play } = useFrameAnimation(FRAME_COUNT, ENVELOPE_FPS);
   const [started, setStarted] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const targetRef = useRef<Rect | null>(null);
@@ -135,12 +143,23 @@ export default function EnvelopeIntro({
         className="pointer-events-none absolute inset-x-0 top-0 flex justify-center overflow-hidden [--gift-w:min(100vw,480px)]"
       >
         {Array.from({ length: GIFT_TILES }, (_, i) => (
-          <img
+          <picture
             key={i}
-            alt=""
-            src={imgHangingGifts}
-            className="aspect-[1920/1080] w-(--gift-w) max-w-none shrink-0 object-cover"
-          />
+            className="block aspect-[1920/1080] w-(--gift-w) max-w-none shrink-0"
+          >
+            <source type="image/avif" srcSet={GIFT_SRC_SET} sizes={GIFT_SIZES} />
+            <img
+              alt=""
+              src={imgHangingGifts}
+              srcSet={GIFT_FALLBACK_SRC_SET}
+              sizes={GIFT_SIZES}
+              width={1920}
+              height={1080}
+              decoding="async"
+              className="size-full object-cover"
+              fetchPriority="low"
+            />
+          </picture>
         ))}
       </div>
 
@@ -165,11 +184,17 @@ export default function EnvelopeIntro({
               }}
             >
               <CardFace />
-              <img
-                alt=""
-                src={imgTreeFirstFrame}
-                className="absolute top-[23.82%] left-[23.06%] h-[52.05%] w-[74.08%] max-w-none object-cover"
-              />
+              <picture className="absolute top-[23.82%] left-[23.06%] h-[52.05%] w-[74.08%]">
+                <source type="image/webp" srcSet={imgTreeFirstFrame} />
+                <img
+                  alt=""
+                  src={imgTreeFirstFrameFallback}
+                  width={785}
+                  height={742}
+                  className="size-full max-w-none object-cover"
+                  fetchPriority="low"
+                />
+              </picture>
             </div>
           )}
 

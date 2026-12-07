@@ -3,6 +3,16 @@ import { useEffect, useRef, useState } from "react";
 const assetPathPrefix = "/assets";
 const imgImage2 = `${assetPathPrefix}/12269.png`;
 const imgIcons8Play241 = `${assetPathPrefix}/16568.png`;
+const COVER_SRC_SET = [
+  "/assets/optimized/v1/music-cover-40.avif 40w",
+  "/assets/optimized/v1/music-cover-80.avif 80w",
+  "/assets/optimized/v1/music-cover-120.avif 120w",
+].join(", ");
+const COVER_FALLBACK_SRC_SET = [
+  "/assets/optimized/v1/music-cover-40.png 40w",
+  "/assets/optimized/v1/music-cover-80.png 80w",
+  "/assets/optimized/v1/music-cover-120.png 120w",
+].join(", ");
 
 export default function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -49,18 +59,27 @@ export default function MusicPlayer() {
         ref={audioRef}
         src="/audio/santa-baby.mp3"
         loop
-        preload="auto"
+        preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
 
-      <img
-        alt="Portada de Santa Baby de Laufey"
-        className="relative z-10 ml-[2px] size-[40px] shrink-0 rounded-[8px] object-cover shadow-[0_2px_8px_rgba(0,0,0,0.3)] ring-1 ring-white/30"
-        src={imgImage2}
-      />
+      <picture className="relative z-10 ml-[2px] size-[40px] shrink-0">
+        <source type="image/avif" srcSet={COVER_SRC_SET} sizes="40px" />
+        <img
+          alt="Portada de Santa Baby de Laufey"
+          className="size-full rounded-[8px] object-cover shadow-[0_2px_8px_rgba(0,0,0,0.3)] ring-1 ring-white/30"
+          src={imgImage2}
+          srcSet={COVER_FALLBACK_SRC_SET}
+          sizes="40px"
+          width={640}
+          height={640}
+          decoding="async"
+          fetchPriority="low"
+        />
+      </picture>
 
-      <p className="relative z-10 min-w-0 flex-1 truncate font-['Inter:Bold'] text-[15px] leading-[normal] font-bold text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.25)]">
+      <p className="relative z-10 min-w-0 flex-1 truncate font-['Inter'] text-[15px] leading-[normal] font-bold text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.25)]">
         Laufey - Santa baby
       </p>
 

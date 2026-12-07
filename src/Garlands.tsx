@@ -18,18 +18,22 @@ export function TopGarland() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 [--tile:clamp(260px,43.47vw,626px)]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-20 [--tile:clamp(260px,43.47vw,626px)]"
     >
       {Array.from({ length: TOP_TILE_COUNT }, (_, i) => (
         <div
           key={i}
-          className="absolute size-(--tile)"
+          className="absolute size-(--tile) "
           style={{
             left: `calc(var(--tile) * ${TOP_OFFSET + i * TOP_STEP})`,
             top: `calc(var(--tile) * ${TOP_Y})`,
           }}
         >
-          <img alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImage3} />
+          <img
+            alt=""
+            className="absolute inset-0 size-full max-w-none object-cover drop-shadow-[0_8px_12px_rgba(0,0,0,0.55)]"
+            src={imgImage3}
+          />
         </div>
       ))}
     </div>
@@ -45,13 +49,13 @@ export function BottomGarland() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 bottom-0 [--tile:clamp(240px,28.89vw,416px)]"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 [--tile:clamp(240px,28.89vw,416px)]"
     >
       {Array.from({ length: BOTTOM_GROUPS }, (_, g) =>
         BOTTOM_TILE_X.map((x, i) => (
           <div
             key={`${g}-${i}`}
-            className="absolute bottom-0 aspect-[416/219] w-(--tile)"
+            className="absolute bottom-0 aspect-[416/219] w-(--tile) drop-shadow-[0_-8px_12px_rgba(0,0,0,0.55)]"
             style={{ left: `calc(var(--tile) * ${x + g * BOTTOM_PERIOD})` }}
           >
             <div className="absolute inset-0 overflow-hidden">

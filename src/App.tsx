@@ -5,7 +5,7 @@ import { BottomGarland, TopGarland } from "./Garlands";
 import CardFace from "./CardFace";
 import EnvelopeIntro from "./EnvelopeIntro";
 import { useFrameAnimation } from "./useFrameAnimation";
-
+import familia from "../public/assets/familia.webp";
 const assetPathPrefix = "/assets";
 // Tree animation: public/assets/Arbol/arbol_01.png … arbol_30.png
 const TREE_FPS = 16;
@@ -92,6 +92,14 @@ export default function App() {
         <div className="absolute right-0 bottom-[-10cqw] aspect-[120/117] w-[24.49cqw] translate-x-1/2">
           <PressButton onPress={tree.play} />
         </div>
+        
+      </div>
+      <div className="pt-[40px]">
+        <img
+          src={familia}
+          alt="Familia Cortes"
+          className="block h-auto max-w-full [filter:drop-shadow(0_0_250px_rgba(0,0,0,0.50))]"
+        />
       </div>
 
       <TopGarland />

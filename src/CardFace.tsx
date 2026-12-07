@@ -8,11 +8,11 @@ export default function CardFace() {
         <img alt="" className="block size-full max-w-none" src={imgGroup1} />
       </div>
 
-      <h1 className="absolute inset-x-0 top-[9.56%] text-center font-['Great_Vibes',cursive] text-[6.53cqw] leading-[normal] tracking-[0.52cqw] whitespace-nowrap text-black text-shadow-[1px_1px_8px_rgba(0,0,0,0.3)] max-sm:top-[7%] max-sm:text-[11cqw] max-sm:tracking-[0.6cqw]">
-        Feliz Navidad
+      <h1 className="absolute inset-x-0 top-[9.56%] text-center font-['Great_Vibes',cursive] text-[5.53cqw] leading-[normal] tracking-[0.52cqw] whitespace-nowrap text-black text-shadow-[1px_1px_8px_rgba(0,0,0,0.3)] max-sm:top-[12%] max-sm:text-[5cqw] max-sm:tracking-[0.6cqw]">
+        Feliz Navidad y Próspero Año Nuevo
       </h1>
-      <h1 className="absolute inset-x-0 top-[15.56%] text-center font-['Great_Vibes',cursive] text-[6.53cqw] leading-[normal] tracking-[0.52cqw] whitespace-nowrap text-black text-shadow-[1px_1px_8px_rgba(0,0,0,0.3)] max-sm:top-[15%] max-sm:text-[8cqw] max-sm:tracking-[0.6cqw]">
-        de la familia Cortes
+      <h1 className="absolute inset-x-0 top-[15.56%] text-center font-['Great_Vibes',cursive] text-[5.53cqw] leading-[normal] tracking-[0.52cqw] whitespace-nowrap text-black text-shadow-[1px_1px_8px_rgba(0,0,0,0.3)] max-sm:top-[17%] max-sm:text-[5cqw] max-sm:tracking-[0.6cqw]">
+        de desea la familia Cortes
       </h1>
     </>
   );
